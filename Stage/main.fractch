@@ -1,0 +1,24 @@
+/**
+ * target: Stage
+ * targetId: 
+ */
+
+platform "Bilup" from "https://bilup.org/";
+use "dninwakelock" from "https://extensions.turbowarp.org/DNin/wake-lock.js";
+use "SPcamera" from "https://extensions.turbowarp.org/SharkPool/Camera.js";
+use "mistiumtiming" from "https://extensions.mistium.com/featured/Timing.js";
+use "xmerclosecontrol" from "https://extensions.turbowarp.org/XmerOriginals/closecontrol.js";
+use "ningqiSensings" from "https://editors.astras.top/extensions/ningqiSensings.js";
+var i = 0 id "_/WYmL0n{9/xjr0j*0OB";
+var CamVelX = -0.00005338657039411962 id "[,LL-8~Adka}d%{WRXeb";
+var CamVelY = 0.000022479400973705576 id "`?yB$s?3K-o+foBb9A*k";
+var CamAnchorX = -6 id "$*X[LUY+pi!6;WOjdpRd";
+var CamAnchorY = 70 id "dTaX*#evd:C*rd{B.12`";
+var ZoomVel = -1.0324712045892328e-11 id "s3$YG]*KZT%AT8{3gyy#";
+watch var "CamAnchorY" at 5,5;
+watch var "CamAnchorX" at 5,32;
+watch var "CamVelX" at 5,59;
+watch var "CamVelY" at 5,86;
+watch var "ZoomVel" at 5,113;
+
+costume "backdrop1" file "assets/backdrop1.svg" center 240,180;
