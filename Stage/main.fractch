@@ -1,0 +1,8 @@
+/**
+ * target: Stage
+ * targetId: 
+ */
+
+platform "Bilup" from "https://bilup.org/";
+
+costume "backdrop1" file "assets/backdrop1.svg" center 240,180;
