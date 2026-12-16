@@ -1,0 +1,8 @@
+/**
+ * target: Employee
+ * targetId: 
+ */
+
+sprite "Employee" at 36,28 layer 3;
+
+costume "costume1" file "assets/costume1.svg" center 0,0;
