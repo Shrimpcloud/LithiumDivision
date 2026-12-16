@@ -1,0 +1,56 @@
+/**
+ * target: CamControl
+ * targetId: 
+ */
+
+sprite "CamControl" at 36,28 layer 1;
+
+costume "costume1" file "assets/costume1.svg" center 0,0;
+
+when flag at -66,-182 {
+  dninwakelock.setWakeLock(enabled: shadow dninwakelock.menu_state(field state: "true"));
+  xmerclosecontrol.setControl(OPTION: shadow xmerclosecontrol.menu_option(field option: "true"));
+  SPcamera.setX(NUM: 0, field CAMERA: "default");
+  SPcamera.setY(NUM: 0, field CAMERA: "default");
+  SPcamera.setDirectionNew(NUM: 90, field CAMERA: "default");
+  forever {
+    if mouseDown() {
+      CamAnchorX = mouseX();
+      CamAnchorY = mouseY();
+      mistiumtiming.waitFrames(FRAMES: 1);
+      CamVelX += mouseX() - CamAnchorX;
+      CamVelY += mouseY() - CamAnchorY;
+    }
+  }
+}
+
+when flag at 455,59 {
+  forever {
+    SPcamera.changeX(NUM: CamVelX * -1, field CAMERA: "default");
+    SPcamera.changeY(NUM: CamVelY * -1, field CAMERA: "default");
+    SPcamera.changeZoom(NUM: ZoomVel, field CAMERA: "default");
+    SPcamera.setZoom(NUM: clamp(SPcamera.getZoom(field CAMERA: "default"), 13, 190), field CAMERA: "default");
+    CamVelX = CamVelX * 0.7;
+    CamVelY = CamVelY * 0.7;
+    ZoomVel = ZoomVel * 0.7;
+  }
+}
+
+when flag at -582,36 {
+  SPcamera.setZoom(NUM: 100, field CAMERA: "default");
+  forever {
+    if ningqiSensings.isMouseButtonPressed(field BUTTON: [2,null]) {
+      CamAnchorY = mouseY();
+      mistiumtiming.waitFrames(FRAMES: 1);
+      ZoomVel += mouseY() - CamAnchorY;
+    }
+  }
+}
+
+script at 1369,443 {
+  SPcamera.turnCamRight(NUM: 15, field CAMERA: "default");
+}
+
+script at 1296,-368 {
+  SPcamera.setDirectionNew(NUM: 90, field CAMERA: "default");
+}

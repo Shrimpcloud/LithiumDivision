@@ -1,0 +1,16 @@
+/**
+ * target: Test1
+ * targetId: 
+ */
+
+sprite "Test1" at -58,-56 layer 2;
+
+costume "costume1" file "assets/costume1.svg" center 19,19;
+
+when flag at 226,266 {
+  SPcamera.bindTarget(TARGET: shadow SPcamera.menu_OBJECTS(field OBJECTS: "_myself_"), field CAMERA: "default");
+}
+
+script at 531,595 {
+  changeX -10;
+}
