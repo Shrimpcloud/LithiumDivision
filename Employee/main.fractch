@@ -3,6 +3,18 @@
  * targetId: 
  */
 
-sprite "Employee" at 36,28 layer 3;
+sprite "Employee" at 36,28 size 45 layer 3;
 
 costume "costume1" file "assets/costume1.svg" center 0,0;
+costume "Employeetemplate" file "assets/Employeetemplate.png" center 142.5,262.5 bitmap 2;
+costume "Equitment-labcaot" file "assets/Equitment-labcaot.png" center 117,242 bitmap 2;
+costume "Employeetemplate2" file "assets/Employeetemplate2.png" center 64,180 bitmap 2;
+costume "costume2" file "assets/costume2.svg" center 27.5,41.5 current;
+costume "costume3" file "assets/costume3.svg" center -24,32.5;
+costume "costume4" file "assets/costume4.svg" center 50,37;
+costume "costume5" file "assets/costume5.svg" center 29,-18;
+costume "costume6" file "assets/costume6.svg" center 6.5,-18.5;
+
+def @AssembleEmployee(EmployeeID) at -661,-196 {
+  procedures.call(mutation: {"tagName":"mutation","children":[],"proccode":"​​breakpoint​​","argumentids":"[]","warp":"false"});
+}

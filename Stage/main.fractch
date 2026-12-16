@@ -13,7 +13,7 @@ var i = 0 id "_/WYmL0n{9/xjr0j*0OB";
 var CamVelX = 5e-324 id "[,LL-8~Adka}d%{WRXeb";
 var CamVelY = -5e-324 id "`?yB$s?3K-o+foBb9A*k";
 var CamAnchorX = -39 id "$*X[LUY+pi!6;WOjdpRd";
-var CamAnchorY = 101 id "dTaX*#evd:C*rd{B.12`";
+var CamAnchorY = -180 id "dTaX*#evd:C*rd{B.12`";
 var ZoomVel = 5e-324 id "s3$YG]*KZT%AT8{3gyy#";
 watch var "CamAnchorY" at 5,5;
 watch var "CamAnchorX" at 5,32;
