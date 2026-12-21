@@ -3,18 +3,121 @@
  * targetId: 
  */
 
-sprite "Employee" at 36,28 size 45 layer 3;
+sprite "Employee" size 45 hidden layer 2;
+var EmpID = 2 id "2dF!N]BbF{k%!AE!/07(";
+var limb = 0 id "ja1w^D4$iUujuqQMYLJ}";
+var EmpPos = 0 id "`:6z%yS.Z~5r6Cw5,HaB";
+var EmpGear = 0 id "]Y.Uw4$.5kH}Y,G;Tcr{";
+var LimbDir = 90 id "aV5nDpbHhuf#:yO;kmT0";
+watch var "EmpID" at 5,140 hidden;
+watch var "limb" at 5,140 hidden;
+watch var "EmpPos" at 5,140 hidden;
+watch var "EmpGear" at 5,140 hidden;
+watch var "LimbDir" at 5,140 hidden;
 
 costume "costume1" file "assets/costume1.svg" center 0,0;
 costume "Employeetemplate" file "assets/Employeetemplate.png" center 142.5,262.5 bitmap 2;
 costume "Equitment-labcaot" file "assets/Equitment-labcaot.png" center 117,242 bitmap 2;
-costume "Employeetemplate2" file "assets/Employeetemplate2.png" center 64,180 bitmap 2;
-costume "costume2" file "assets/costume2.svg" center 27.5,41.5 current;
-costume "costume3" file "assets/costume3.svg" center -24,32.5;
-costume "costume4" file "assets/costume4.svg" center 50,37;
-costume "costume5" file "assets/costume5.svg" center 29,-18;
-costume "costume6" file "assets/costume6.svg" center 6.5,-18.5;
+costume "costume7" file "assets/costume7.svg" center 94.5,-16 current;
+costume "costume2" file "assets/costume2.svg" center 27.5,41.5;
+costume "costume3" file "assets/costume3.svg" center -16.876040151037273,33.78263066909065;
+costume "costume4" file "assets/costume4.svg" center 40,34;
+costume "costume5" file "assets/costume5.svg" center 21,-29;
+costume "costume6" file "assets/costume6.svg" center 2.5,-27.5;
 
 def @AssembleEmployee(EmployeeID) at -661,-196 {
-  procedures.call(mutation: {"tagName":"mutation","children":[],"proccode":"​​breakpoint​​","argumentids":"[]","warp":"false"});
+  show;
+  EmpID = EmployeeID;
+  LimbDir = 90;
+  lmsclonesplus.createCloneOfMyselfWithVar(INPUTB: "LeftArm", field INPUTA: "ja1w^D4$iUujuqQMYLJ}");
+  lmsclonesplus.createCloneOfMyselfWithVar(INPUTB: "RightArm", field INPUTA: "ja1w^D4$iUujuqQMYLJ}");
+  lmsclonesplus.createCloneOfMyselfWithVar(INPUTB: "LeftLeg", field INPUTA: "ja1w^D4$iUujuqQMYLJ}");
+  lmsclonesplus.createCloneOfMyselfWithVar(INPUTB: "RightLeg", field INPUTA: "ja1w^D4$iUujuqQMYLJ}");
+  lmsclonesplus.createCloneOfMyselfWithVar(INPUTB: "Head", field INPUTA: "ja1w^D4$iUujuqQMYLJ}");
+  lmsclonesplus.createCloneOfMyselfWithVar(INPUTB: "Torso", field INPUTA: "ja1w^D4$iUujuqQMYLJ}");
+  hide;
+}
+
+script at -211,-79 {
+  lmsclonesplus.getThingOfClone(INPUTC: 1, field INPUTA: "x position", field INPUTB: "ja1w^D4$iUujuqQMYLJ}");
+}
+
+script at -1086,250 {
+  lmsclonesplus.whenCloneStartsWithVar(INPUTB: "Torso", field INPUTA: "ja1w^D4$iUujuqQMYLJ}");
+  goFront;
+  costume "costume2";
+  forever {
+    lmsclonesplus.setVariableOfClone(INPUTB: xPosition() + "." + yPosition(), INPUTD: EmpID, field INPUTA: "`:6z%yS.Z~5r6Cw5,HaB", field INPUTC: "2dF!N]BbF{k%!AE!/07(");
+  }
+}
+
+script at -1113,-279 {
+  lmsclonesplus.whenCloneStartsWithVar(INPUTB: "Head", field INPUTA: "ja1w^D4$iUujuqQMYLJ}");
+  costume "costume7";
+  goFront;
+  forever {
+    @EmpWeld();
+  }
+}
+
+script at 0,0 {
+  lmsclonesplus.whenCloneStartsWithVar(INPUTB: "Head", field INPUTA: "ja1w^D4$iUujuqQMYLJ}");
+  costume "Employeetemplate2";
+  forever {
+    gotoXY 28, 54;
+  }
+}
+
+script at -1139,-21 {
+  lmsclonesplus.whenCloneStartsWithVar(INPUTB: "RightArm", field INPUTA: "ja1w^D4$iUujuqQMYLJ}");
+  costume "costume3";
+  forever {
+    @EmpWeld();
+  }
+}
+
+script at -623,-299 {
+  nkmoremotion.touchingxy(X: 0, Y: 0);
+}
+
+def @EmpWeld() at -1305,-481 {
+  gotoXY stringtools.splitString(num: 1, Str: EmpPos, Str2: "."), stringtools.splitString(num: 2, Str: EmpPos, Str2: ".");
+  point LimbDir;
+}
+
+script at -1585,-19 {
+  lmsclonesplus.whenCloneStartsWithVar(INPUTB: "LeftArm", field INPUTA: "ja1w^D4$iUujuqQMYLJ}");
+  goBackward 1;
+  costume "costume4";
+  forever {
+    @EmpWeld();
+  }
+}
+
+script at -1594,-283 {
+  lmsclonesplus.whenCloneStartsWithVar(INPUTB: "LeftLeg", field INPUTA: "ja1w^D4$iUujuqQMYLJ}");
+  costume "costume5";
+  goBackward 1;
+  forever {
+    @EmpWeld();
+  }
+}
+
+script at -1594,243 {
+  lmsclonesplus.whenCloneStartsWithVar(INPUTB: "RightLeg", field INPUTA: "ja1w^D4$iUujuqQMYLJ}");
+  goBackward 1;
+  costume "costume6";
+  forever {
+    @EmpWeld();
+  }
+}
+
+script at -209,-348 {
+  @AssembleEmployee(1);
+}
+
+script at -1907,-461 {
+  if limb == "LeftArm" || limb == "RightArm" {
+
+  }
 }

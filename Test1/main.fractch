@@ -3,7 +3,7 @@
  * targetId: 
  */
 
-sprite "Test1" at -58,-56 layer 2;
+sprite "Test1" at -58,-45.99969566266742 layer 3;
 
 costume "costume1" file "assets/costume1.svg" center 19,19;
 

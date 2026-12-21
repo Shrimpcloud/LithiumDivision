@@ -1,0 +1,138 @@
+/**
+ * target: Room
+ * targetId: 
+ */
+
+sprite "Room" size 120 hidden layer 4;
+var clonetype = 2 id "AeL=Vq1}z2v(qikLG0%A";
+var RoomID = 0 id "G`XJlvE*|w%J2:9v/2?H";
+var validplace = 0 id "RbEA:z?rJKU}ldm.f:SG";
+watch var "clonetype" at 5,140 hidden;
+watch var "RoomID" at 5,194;
+watch var "validplace" at 5,221 hidden;
+
+costume "costume1" file "assets/costume1.svg" center 148.34775,71.90271999999999;
+costume "costume2" file "assets/costume2.svg" center 148.34775000000002,72.05451499999998;
+
+script at 25,65 {
+  round("");
+}
+
+script at -321,33 {
+  mouseX();
+}
+
+when clone at -824,-97 {
+
+}
+
+script at -837,-323 {
+  touchingMouse();
+}
+
+script at -728,95 {
+  clonetype = 2;
+}
+
+script at -393,-127 {
+  SPcamera.fixedMouseX(field CAMERA: "default");
+}
+
+script at -121,468 {
+  SPcamera.fixedMouseY(field CAMERA: "default");
+}
+
+script at -621,377 {
+  cst1229extendable.extendProduct(ARG0: 1, ARG1: 1, mutation: {"tagName":"mutation","children":[],"inputcount":"1"});
+}
+
+script at -544,-358 {
+  101 - "";
+}
+
+script at -829,-464 {
+  RoomID = 0;
+  cloneMyself;
+}
+
+script at -1874,-110 {
+  lmsclonesplus.whenCloneStartsWithVar(INPUTB: 3, field INPUTA: "AeL=Vq1}z2v(qikLG0%A");
+  stretch.changeStretchX(DX: 15);
+  if costumeNumber() == 2 {
+    stretch.changeStretchX(DX: -15);
+    stretch.changeStretchY(DY: 25);
+  }
+  setEffect ghost to 80;
+  show;
+  forever {
+    gotoXY lmsclonesplus.getThingOfClone(INPUTC: 2, field INPUTA: "x position", field INPUTB: "AeL=Vq1}z2v(qikLG0%A"), lmsclonesplus.getThingOfClone(INPUTC: 2, field INPUTA: "y position", field INPUTB: "AeL=Vq1}z2v(qikLG0%A");
+    if costumeNumber() == 2 {
+      if lmsclonesplus.touchingCloneWithVar(INPUTB: 1, field INPUTA: "AeL=Vq1}z2v(qikLG0%A") {
+        lmsclonesplus.setVariableOfClone(INPUTB: 1, INPUTD: 2, field INPUTA: "RbEA:z?rJKU}ldm.f:SG", field INPUTC: "AeL=Vq1}z2v(qikLG0%A");
+      } else {
+        lmsclonesplus.setVariableOfClone(INPUTB: 0, INPUTD: 2, field INPUTA: "RbEA:z?rJKU}ldm.f:SG", field INPUTC: "AeL=Vq1}z2v(qikLG0%A");
+      }
+    } else if lmsclonesplus.touchingCloneWithVar(INPUTB: 1, field INPUTA: "AeL=Vq1}z2v(qikLG0%A") {
+      lmsclonesplus.setVariableOfClone(INPUTB: 1, INPUTD: 2, field INPUTA: "RbEA:z?rJKU}ldm.f:SG", field INPUTC: "AeL=Vq1}z2v(qikLG0%A");
+    } else {
+      lmsclonesplus.setVariableOfClone(INPUTB: 0, INPUTD: 2, field INPUTA: "RbEA:z?rJKU}ldm.f:SG", field INPUTC: "AeL=Vq1}z2v(qikLG0%A");
+    }
+  }
+}
+
+script at 0,0 {
+  lmsclonesplus.setVariableOfClone(INPUTB: 0, INPUTD: 1, field INPUTA: "RbEA:z?rJKU}ldm.f:SG", field INPUTC: "AeL=Vq1}z2v(qikLG0%A");
+}
+
+script at 132,369 {
+  cst1229extendable.extendProduct(ARG0: 1, ARG1: SPcamera.getZoom(field CAMERA: "default") / 100, mutation: {"tagName":"mutation","children":[],"inputcount":"1"});
+}
+
+script at -499,-33 {
+  mouseX();
+}
+
+script at -1769,501 {
+  lmsclonesplus.whenCloneStartsWithVar(INPUTB: 2, field INPUTA: "AeL=Vq1}z2v(qikLG0%A");
+  show;
+  SPcamera.bindTarget(TARGET: shadow SPcamera.menu_OBJECTS(field OBJECTS: "_myself_"), field CAMERA: "default");
+  lmsclonesplus.createCloneWithVar(INPUTB: 3, field INPUTA: "AeL=Vq1}z2v(qikLG0%A");
+  forever {
+    gotoMouse;
+    gotoXY round(mouseX() / (SPcamera.getZoom(field CAMERA: "default") / 100) / 375) * 375, round(mouseY() / (SPcamera.getZoom(field CAMERA: "default") / 100) / 190) * 190;
+    if validplace == 1 && !lmsclonesplus.touchingCloneWithVar(INPUTB: 1, field INPUTA: "AeL=Vq1}z2v(qikLG0%A") {
+      setEffect brightness to 0;
+      setEffect "COLOR" to 0;
+      if mouseDown() {
+        lmsclonesplus.deleteCloneWithVar(INPUTB: 3, field INPUTA: "AeL=Vq1}z2v(qikLG0%A");
+        clonetype = 1;
+        return;
+      }
+    } else {
+      setEffect "COLOR" to 30;
+      setEffect brightness to -30;
+    }
+  }
+}
+
+script at -1105,-207 {
+  lmsclonesplus.createCloneOfMyselfWithVar(INPUTB: 1, field INPUTA: "AeL=Vq1}z2v(qikLG0%A");
+}
+
+script at -1773,-278 {
+  lmsclonesplus.whenCloneStartsWithVar(INPUTB: 1, field INPUTA: "AeL=Vq1}z2v(qikLG0%A");
+  show;
+  SPcamera.bindTarget(TARGET: shadow SPcamera.menu_OBJECTS(field OBJECTS: "_myself_"), field CAMERA: "default");
+}
+
+script at 52,56 {
+  mouseX();
+}
+
+script at 0,0 {
+  if lmsclonesplus.touchingCloneWithVar(INPUTB: 1, field INPUTA: "AeL=Vq1}z2v(qikLG0%A") {
+    lmsclonesplus.setVariableOfClone(INPUTB: 1, INPUTD: 2, field INPUTA: "RbEA:z?rJKU}ldm.f:SG", field INPUTC: "AeL=Vq1}z2v(qikLG0%A");
+  } else {
+    lmsclonesplus.setVariableOfClone(INPUTB: 0, INPUTD: 2, field INPUTA: "RbEA:z?rJKU}ldm.f:SG", field INPUTC: "AeL=Vq1}z2v(qikLG0%A");
+  }
+}

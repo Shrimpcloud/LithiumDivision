@@ -39,7 +39,7 @@ when flag at 455,59 {
 when flag at -582,36 {
   SPcamera.setZoom(NUM: 100, field CAMERA: "default");
   forever {
-    if ningqiSensings.isMouseButtonPressed(field BUTTON: [2,null]) {
+    if ningqiSensings.isKeyPressed(KEY: "shift") {
       CamAnchorY = mouseY();
       mistiumtiming.waitFrames(FRAMES: 1);
       ZoomVel += mouseY() - CamAnchorY;
@@ -53,4 +53,8 @@ script at 1369,443 {
 
 script at 1296,-368 {
   SPcamera.setDirectionNew(NUM: 90, field CAMERA: "default");
+}
+
+script at -470,232 {
+  keyPressed("space");
 }
